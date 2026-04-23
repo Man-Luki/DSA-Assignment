@@ -1,0 +1,116 @@
+import time
+import random
+
+def linear_search(arr, target):
+    """Searches item by item from start to finish."""
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+
+def binary_search(arr, target):
+    """Searches by repeatedly dividing the sorted array in half."""
+    low = 0
+    high = len(arr) - 1
+    
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+def hash_search(hash_table, target):
+    """Searches using a dictionary (Hash Map) for instant O(1) lookups."""
+
+    return hash_table.get(target, -1)
+
+
+print("Generating a large dataset to make time differences visible...")
+
+
+dataset_size = 1000000
+data_list = [random.randint(1, 1000000) for _ in range(dataset_size)]
+
+
+target_number = 9999999
+data_list.append(target_number)
+
+
+sorted_data = sorted(data_list)
+
+
+hash_table = {value: index for index, value in enumerate(data_list)}
+
+print("Dataset ready!\n")
+
+
+
+def main():
+    while True:
+        print("-" * 40)
+        print("Create a Menu")
+        print("   a. Linear Search Alg")
+        print("   b. Binary Search")
+        print("   c. Hashing")
+        print("   d. Compare the time taken by all")
+        print("   e. Exit")
+        print("-" * 40)
+        
+        choice = input("* Make your choice (a/b/c/d/e): ").strip().lower()
+        
+        if choice == 'a':
+            time1 = time.perf_counter()
+            linear_search(data_list, target_number)
+            time2 = time.perf_counter()
+            print(f"\nLinear Search took: {time2 - time1:.6f} seconds")
+            
+        elif choice == 'b':
+            time1 = time.perf_counter()
+            binary_search(sorted_data, target_number)
+            time2 = time.perf_counter()
+            print(f"\nBinary Search took: {time2 - time1:.6f} seconds")
+            
+        elif choice == 'c':
+            time1 = time.perf_counter()
+            hash_search(hash_table, target_number)
+            time2 = time.perf_counter()
+            print(f"\nHashing Search took: {time2 - time1:.6f} seconds")
+            
+        elif choice == 'd':
+            print("\n* Comparing the time taken by all *")
+            
+            # Linear Search Time
+            t1 = time.perf_counter()
+            linear_search(data_list, target_number)
+            t2 = time.perf_counter()
+            linear_time = t2 - t1
+            
+            # Binary Search Time
+            t1 = time.perf_counter()
+            binary_search(sorted_data, target_number)
+            t2 = time.perf_counter()
+            binary_time = t2 - t1
+            
+            # Hashing Time
+            t1 = time.perf_counter()
+            hash_search(hash_table, target_number)
+            t2 = time.perf_counter()
+            hash_time = t2 - t1
+            
+            # Output Comparison
+            print(f"1. Linear Search : {linear_time:.6f} seconds")
+            print(f"2. Binary Search : {binary_time:.6f} seconds")
+            print(f"3. Hashing       : {hash_time:.6f} seconds")
+            
+        elif choice == 'e':
+            print("\nExiting program. Goodbye!")
+            break
+        else:
+            print("\nInvalid choice. Please select a, b, c, d, or e.")
+
+if __name__ == "__main__":
+    main()
